@@ -1,0 +1,128 @@
+export type ProjectLink = {
+  label: string;
+  url: string;
+  /** primary = filled style; secondary = outlined */
+  primary?: boolean;
+};
+
+export type Project = {
+  slug: string;
+  title: string;
+  tagline: string;
+  period: string;
+  /** 1-2 sentence headline shown on the card */
+  summary: string;
+  /** Longer multi-paragraph description shown when the card is expanded */
+  description: string[];
+  /** Bullet metrics / highlights shown under the summary */
+  highlights?: string[];
+  stack: string[];
+  links: ProjectLink[];
+  status: "live" | "open-source" | "demo-only" | "private";
+};
+
+export const projects: Project[] = [
+  {
+    slug: "galaxy-classifier",
+    title: "Galaxy Classifier",
+    tagline: "Morphological classification of galaxies from a single image",
+    period: "2025",
+    status: "live",
+    summary:
+      "Fine-tuned EfficientNet-B0 trained on Galaxy Zoo 2 classifies galaxies into five morphology classes. ONNX-exported model served by FastAPI behind a Next.js + Three.js frontend with a live gallery and upload-your-own classifier.",
+    highlights: [
+      "78.9% held-out test accuracy across five classes",
+      "Per-class: edge-on 93.4% · merger 85.6% · elliptical 82.6% · barred 69.4% · spiral 64.4%",
+      "Every gallery card classified live on page load — predictions are real, not pre-baked",
+    ],
+    description: [
+      "An end-to-end deep-learning project that classifies a galaxy's morphology from a single image. A fine-tuned EfficientNet-B0 trained on the Galaxy Zoo 2 dataset is exported to ONNX and served behind a FastAPI inference endpoint. The frontend is a Next.js + Three.js site with a starfield landing page, a curated live gallery where every card is classified on page load with confidence scores, and an upload zone that returns a full probability breakdown across all five classes.",
+      "The five classes — elliptical, spiral, barred spiral, edge-on disk, merger — are a clean reduction of Galaxy Zoo 2's multi-question morphology codes. The class-mapping logic is intentionally explicit so it can be audited. The spiral ↔ barred-spiral split is the genuinely hard one because bars can be subtle even for human classifiers, and the per-class accuracy reflects that honestly rather than averaging it away.",
+      "The training pipeline produces both a PyTorch checkpoint and an ONNX export. The API loads only the ONNX file with a preprocessing chain that exactly matches what the model saw during training, so live inference accuracy reproduces validation results. Hosted on Render (free tier) for the API and Vercel for the frontend.",
+    ],
+    stack: ["PyTorch", "EfficientNet-B0", "ONNX", "FastAPI", "Next.js", "TypeScript", "Three.js", "Tailwind CSS", "Render", "Vercel"],
+    links: [
+      { label: "Live demo", url: "https://galaxy-classification.vercel.app", primary: true },
+      { label: "GitHub", url: "https://github.com/Kaushik1128/galaxy-classification" },
+    ],
+  },
+
+  {
+    slug: "credit-card-fraud-detection",
+    title: "Credit Card Fraud Detection",
+    tagline: "End-to-end fraud detection — model, API and live web demo",
+    period: "2025 – 2026",
+    status: "live",
+    summary:
+      "A tabular fraud-detection ML system trained on highly imbalanced transaction data, exposed through a FastAPI inference endpoint, and wrapped in a Next.js frontend deployed publicly. The full stack — model, API, web — is live and inspectable.",
+    description: [
+      "A learning-focused, portfolio-quality project that takes a fraud-detection model all the way from notebook to a public web demo. The dataset is highly imbalanced (fraud is the tiny minority), so the modelling work centers on the right metric choices — precision/recall trade-offs, threshold selection — rather than headline accuracy.",
+      "The model is served by a FastAPI service with a hardened CORS policy (exact-origin allowlist with regex for Vercel preview deploys, verified against a battery of allow/block test origins). The frontend is a Next.js + Tailwind site that calls the API live. The API is deployed to Render, the frontend to Vercel, with auto-deploys wired from GitHub.",
+      "Built end-to-end with explicit emphasis on the why at each step — why this metric, why this threshold, why this CORS policy — rather than just shipping the happy path.",
+    ],
+    stack: ["Python", "scikit-learn", "FastAPI", "pytest", "Next.js", "Tailwind CSS", "Render", "Vercel", "GitHub Actions"],
+    links: [
+      { label: "GitHub", url: "https://github.com/Kaushik1128/credit_card_fraud_detection_ml", primary: true },
+    ],
+  },
+
+  {
+    slug: "netv01ce",
+    title: "NetV01ce — Natural-conversation NPCs",
+    tagline: "LLM-driven voice conversation pipeline for Unreal Engine 5",
+    period: "May 2025 – Present",
+    status: "demo-only",
+    summary:
+      "A proof-of-concept system for Unreal Engine 5 that replaces scripted NPC dialogue with real-time, voice-driven conversations: speech → Whisper STT → locally-hosted LLM (Ollama) → Google TTS → MetaHuman avatar.",
+    description: [
+      "My MSc Game Development final project at Kingston University. Modern open-world games still ship with branching dialogue trees: NPCs say one of a small set of pre-scripted lines and immersion breaks the moment a player tries to step off the script. NetV01ce is a proof-of-concept that replaces that pattern with a real-time pipeline — the player speaks, the NPC listens, thinks and speaks back in character.",
+      "Voice input is captured in Unreal Engine 5 and transcribed by Whisper. The transcript is routed through a Python REST bridge to a locally hosted LLM running on Ollama, which generates a reply conditioned on a configurable personality preset. The reply is sent to Google TTS, and the audio is played back through a MetaHuman character in-engine, so the NPC speaks with facial animation and lip sync rather than text on a screen.",
+      "Running the LLM locally on Ollama (rather than a hosted API) removed per-token costs, eliminated network latency and avoided sending player voice data to a third party — directly addressing the privacy concerns flagged in the project proposal. Next step is to package the pipeline as a reusable Unreal Engine plugin.",
+    ],
+    stack: ["Unreal Engine 5", "MetaHuman", "C++", "Python", "Ollama (local LLM)", "Whisper STT", "Google TTS", "REST"],
+    links: [
+      { label: "Watch the demo on YouTube", url: "https://www.youtube.com/watch?v=oEPisg37tj8", primary: true },
+    ],
+  },
+
+  {
+    slug: "starbucks-stock-prediction",
+    title: "Starbucks Stock Prediction",
+    tagline: "Four deep-learning architectures, one reproducible comparison",
+    period: "Feb – Apr 2025",
+    status: "open-source",
+    summary:
+      "A reproducible four-model deep-learning comparison (FNN, LSTM, Attention-GRU, Hybrid CNN-BiLSTM-Attention) for next-day stock price forecasting, with bit-for-bit identical results across runs. The simplest model finished at the top of the pack.",
+    highlights: [
+      "Feed-Forward NN: MAE 1.42 · R² 0.948 — first on R² across all four models",
+      "Bit-for-bit reproducibility (seeded, single-threaded, oneDNN off, per-model subprocess)",
+      "One command — python src/compare_models.py — regenerates the entire comparison table",
+    ],
+    description: [
+      "Kingston University Machine Learning coursework (Group 29). The group compared four deep-learning architectures — Feed-Forward NN, LSTM, Attention-GRU and a Hybrid CNN-BiLSTM-Attention model — for forecasting Starbucks' opening share price. I designed, built, hyperparameter-tuned and evaluated the FNN. Each model lives as its own clean module under src/ sharing a common data / seeding / metrics harness; compare_models.py runs them in isolated subprocesses for fully reproducible results.",
+      "The interesting result isn't really which model won — it's that four architectures of wildly different complexity all landed within a narrow accuracy band (MAE ≈ 1.4–1.8, R² ≈ 0.89–0.95), and the simplest model sat right at the top of it. For a series this strongly autocorrelated, a model that maps 'today' to 'tomorrow' is already close to the achievable ceiling. The lesson: match model complexity to the data, don't maximise it.",
+      "Getting deep-learning training to reproduce bit-for-bit on CPU also took real care — seeding alone is not enough; multi-threaded float reductions and oneDNN have to be disabled, and each model run in its own process. That harness is part of what makes this repo a portfolio piece rather than a notebook.",
+    ],
+    stack: ["Python", "TensorFlow / Keras", "Keras Tuner", "scikit-learn", "NumPy", "pandas", "Matplotlib"],
+    links: [
+      { label: "GitHub", url: "https://github.com/Kaushik1128/starbucks-stock-price-prediction", primary: true },
+    ],
+  },
+
+  {
+    slug: "ev-battery-soh",
+    title: "EV Battery State-of-Health Prediction",
+    tagline: "Random Forest SoH estimator with a phone-friendly client",
+    period: "Mar 2023 – Apr 2024",
+    status: "private",
+    summary:
+      "BE final-year project. A Random Forest regressor estimates the State of Health of an EV battery from discharge data and raises threshold-based alerts before degradation becomes a safety risk. Flask REST API with a lightweight React Native client.",
+    description: [
+      "Built as my BE Computer Science final-year project at St. Joseph's College of Engineering. As electric vehicles scale, the dominant battery-safety risk isn't sudden failure — it's gradual capacity loss going unnoticed until a cell crosses a danger threshold. This project trained a Random Forest regressor on battery discharge data to estimate State of Health (the ratio of current usable capacity to original capacity) and trigger an alert when the predicted SoH falls below a configurable threshold.",
+      "The system was built end-to-end as a small product, not just a model. A scikit-learn Random Forest produced an SoH percentage per snapshot. A Flask REST inference API exposed it. A lightweight React Native client plotted SoH trends over time and surfaced threshold-crossing alerts — chosen so the prototype could run on a phone in a workshop setting, not just on a laptop.",
+      "Source code isn't publicly available — the working folder from the BE submission is no longer accessible.",
+    ],
+    stack: ["Python", "scikit-learn", "Flask", "REST", "React Native", "Git"],
+    links: [],
+  },
+];
