@@ -1,7 +1,7 @@
 /** Single source of truth for personal info used throughout the site. */
 export const site = {
   name: "Kaushik Kumar Venkatesan Premkumar",
-  shortName: "Kaushik Kumar VP",
+  shortName: "Kaushik Kumar V.P.",
   title: "Machine Learning Engineer",
   location: "London, United Kingdom",
   email: "kaushikvp1128@gmail.com",
