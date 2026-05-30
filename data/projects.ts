@@ -23,6 +23,48 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "boardgames-rag",
+    title: "Boardgames RAG — Agentic Q&A over Rulebooks",
+    tagline: "Hybrid retrieval + LangGraph agent loop over 10 board game rulebooks",
+    period: "May 2026",
+    status: "live",
+    summary:
+      "Ask a natural-language rules question about Catan, Magic: The Gathering or eight other games and get a grounded, cited answer with the agent's reasoning streamed live. Hybrid BM25 + dense retrieval, cross-encoder reranking, and a LangGraph plan → retrieve → critique → generate loop. Deployed on HuggingFace Spaces.",
+    highlights: [
+      "10 rulebooks → 1,014 indexed chunks · 241 tests passing · 100% test-set coverage",
+      "Measured reranker ablation: +0.10 faithfulness, +0.09 context recall — earns its cost",
+      "Agent matches linear pipeline on output quality after killing a web-fallback that regressed faithfulness by −0.16",
+    ],
+    description: [
+      "An agentic Retrieval-Augmented Generation system over ten board game rulebooks — Catan, Ticket to Ride, Carcassonne, Azul, 7 Wonders, Wingspan, Scythe, Terraforming Mars, Brass: Birmingham, plus the Magic: The Gathering Comprehensive Rules. Ingest parses PDFs and plain-text rules with heading-aware chunking, embeds with BAAI/bge-small-en-v1.5, and stores them in Qdrant alongside a parallel BM25 index. Retrieval is hybrid — lexical + semantic candidates fused via Reciprocal Rank Fusion, with a cross-encoder reranker (bge-reranker-base) on top.",
+      "The agentic path is a LangGraph state machine: plan, retrieve, critique, then either generate a grounded answer or loop with a reformulated query when the critic flags insufficient context (bounded by a max-attempts cap). The linear baseline shares retrieval and generation primitives. A FastAPI service streams agent events over SSE; the web UI runs a side-by-side linear-vs-agent comparison and a Chart.js dashboard of the eval experiments.",
+      "Three measured Ragas ablations — judged by gemini-2.5-flash on a 30-question test set with full coverage — drove the design. The reranker improves every metric. The agent matches linear on output quality once a wayward DuckDuckGo web-fallback (which fed off-domain snippets to the generator and tanked faithfulness by −0.16) was disabled. Judge quality materially shapes the conclusion, so the harness keeps the judge configurable. Develops fully local on Ollama for $0; the deployed Space flips to Groq's free llama-3.3-70b-versatile because HuggingFace's free CPU tier can't run Ollama at usable speed.",
+    ],
+    stack: [
+      "Python 3.12",
+      "uv",
+      "Qdrant",
+      "LangGraph",
+      "Ragas",
+      "BAAI/bge-small-en-v1.5",
+      "bge-reranker-base",
+      "BM25",
+      "Reciprocal Rank Fusion",
+      "Ollama",
+      "Groq (llama-3.3-70b)",
+      "FastAPI",
+      "SSE",
+      "Chart.js",
+      "Docker",
+      "HuggingFace Spaces",
+    ],
+    links: [
+      { label: "Live demo", url: "https://huggingface.co/spaces/Malvenoak/boardgames-rag", primary: true },
+      { label: "GitHub", url: "https://github.com/Kaushik1128/boardgames-rag" },
+    ],
+  },
+
+  {
     slug: "galaxy-classifier",
     title: "Galaxy Classifier",
     tagline: "Morphological classification of galaxies from a single image",

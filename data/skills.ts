@@ -21,6 +21,18 @@ export const skills: SkillCategory[] = [
     ],
   },
   {
+    category: "Retrieval-Augmented Generation",
+    items: [
+      "LangGraph (agentic loops)",
+      "Qdrant (vector DB)",
+      "Hybrid retrieval (BM25 + dense)",
+      "Reciprocal Rank Fusion",
+      "Cross-encoder reranking",
+      "Ragas (eval)",
+      "Sentence-transformers (BGE)",
+    ],
+  },
+  {
     category: "ML in Practice",
     items: [
       "Classification",
@@ -28,6 +40,7 @@ export const skills: SkillCategory[] = [
       "Time-series forecasting",
       "Computer vision",
       "LLM integration",
+      "Retrieval-augmented generation",
       "Feature engineering",
       "Hyperparameter tuning",
       "Model evaluation (MAE, RMSE, R²)",
@@ -35,7 +48,7 @@ export const skills: SkillCategory[] = [
   },
   {
     category: "Backend & APIs",
-    items: ["FastAPI", "Flask", "REST", "Ollama (local LLM serving)"],
+    items: ["FastAPI", "Flask", "REST", "SSE streaming", "Ollama (local LLM serving)", "Groq"],
   },
   {
     category: "Frontend",
@@ -50,8 +63,13 @@ export const skills: SkillCategory[] = [
     items: [
       "Git",
       "GitHub",
+      "Docker",
+      "uv",
       "Vercel",
       "Render",
+      "Hugging Face Spaces",
+      "pytest",
+      "ruff",
       "Jupyter / Colab",
       "pandas",
       "NumPy",
