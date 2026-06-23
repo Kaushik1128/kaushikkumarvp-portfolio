@@ -99,9 +99,9 @@ export function Projects() {
           Projects
         </h2>
         <p className="mb-12 max-w-2xl text-zinc-400">
-          Six projects across agentic RAG, computer vision, tabular ML, time-series
-          forecasting, applied AI, and embedded ML — each shipped as a working system,
-          not just a model.
+          Seven projects across agentic RAG, production MLOps, computer vision,
+          tabular ML, time-series forecasting, applied AI, and embedded ML — each
+          shipped as a working system, not just a model.
         </p>
         <div className="grid gap-6 lg:grid-cols-2">
           {projects.map((p) => (

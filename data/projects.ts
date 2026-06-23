@@ -65,6 +65,48 @@ export const projects: Project[] = [
   },
 
   {
+    slug: "mlops-pipeline",
+    title: "Self-Healing MLOps Pipeline — Credit Card Fraud Detection",
+    tagline: "An end-to-end MLOps stack that retrains itself when it detects drift",
+    period: "2026",
+    status: "open-source",
+    summary:
+      "A production-grade MLOps system that trains a fraud-detection model, serves it as a REST API, monitors live traffic for data drift, and automatically retrains and redeploys itself when the data changes. Seven containerized services come up with one `docker compose up`, observable on provisioned Grafana and MLflow dashboards.",
+    highlights: [
+      "XGBoost PR-AUC 0.875 on a 0.17%-fraud dataset — beats logistic regression (0.708) and random forest (0.811)",
+      "Drift-triggered auto-retraining (Prefect) with a governance gate that promotes a new model only if it beats the incumbent",
+      "Importance-weighted drift detection (Evidently) — fires on features the model actually relies on, not on noise",
+      "Every experiment tagged with its git SHA + data hash · MLflow registry with alias-based promotion (@staging)",
+      "Live observability: Prometheus metrics + provisioned Grafana dashboards · green CI on GitHub Actions",
+    ],
+    description: [
+      "Most ML projects stop at training a model in a notebook. This one is the rest of it: a 7-service containerized pipeline that trains a credit-card fraud detector (XGBoost, PR-AUC 0.875 on a 0.17%-fraud dataset), serves it via a BentoML REST API, monitors live traffic for data drift, and triggers an orchestrated retraining flow when drift fires — promoting the new model only if it beats the incumbent, then refreshing the serving layer. The whole stack comes up with one `docker compose up`.",
+      "Prefect orchestrates the self-healing loop: a scheduled drift check (Evidently, importance-weighted so it fires on features the model actually relies on) decides whether to retrain; MLflow tracks every experiment with its git SHA and data hash for full reproducibility; an alias-based registry promotes the candidate to `@staging` only if it beats the incumbent on the held-out metric. Prometheus scrapes service-level and model-level metrics; Grafana renders provisioned dashboards. PostgreSQL backs MLflow, MinIO backs DVC-tracked data and artifacts, and a pytest suite gated by GitHub Actions keeps the codebase honest.",
+      "PR-AUC was chosen over accuracy or ROC-AUC because at 0.17% fraud, accuracy is meaningless and ROC-AUC over-rewards true-negative dominance. XGBoost (0.875) beat both a logistic-regression baseline (0.708) and a random forest (0.811). But the headline isn't the model — it's the system around it that keeps the model honest in production: drift detection, governance gates, observability, and CI. The hard 90% of real ML work.",
+    ],
+    stack: [
+      "Python",
+      "Docker Compose",
+      "MLflow",
+      "DVC",
+      "scikit-learn",
+      "XGBoost",
+      "BentoML",
+      "Evidently AI",
+      "Prefect",
+      "Prometheus",
+      "Grafana",
+      "MinIO (S3)",
+      "PostgreSQL",
+      "GitHub Actions",
+      "pytest",
+    ],
+    links: [
+      { label: "GitHub", url: "https://github.com/Kaushik1128/mlops-pipeline", primary: true },
+    ],
+  },
+
+  {
     slug: "galaxy-classifier",
     title: "Galaxy Classifier",
     tagline: "Morphological classification of galaxies from a single image",
