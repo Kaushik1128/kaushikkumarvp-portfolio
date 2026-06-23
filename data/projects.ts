@@ -132,25 +132,6 @@ export const projects: Project[] = [
   },
 
   {
-    slug: "credit-card-fraud-detection",
-    title: "Credit Card Fraud Detection",
-    tagline: "End-to-end fraud detection — model, API and live web demo",
-    period: "2025 – 2026",
-    status: "live",
-    summary:
-      "A tabular fraud-detection ML system trained on highly imbalanced transaction data, exposed through a FastAPI inference endpoint, and wrapped in a Next.js frontend deployed publicly. The full stack — model, API, web — is live and inspectable.",
-    description: [
-      "A learning-focused, portfolio-quality project that takes a fraud-detection model all the way from notebook to a public web demo. The dataset is highly imbalanced (fraud is the tiny minority), so the modelling work centers on the right metric choices — precision/recall trade-offs, threshold selection — rather than headline accuracy.",
-      "The model is served by a FastAPI service with a hardened CORS policy (exact-origin allowlist with regex for Vercel preview deploys, verified against a battery of allow/block test origins). The frontend is a Next.js + Tailwind site that calls the API live. The API is deployed to Render, the frontend to Vercel, with auto-deploys wired from GitHub.",
-      "Built end-to-end with explicit emphasis on the why at each step — why this metric, why this threshold, why this CORS policy — rather than just shipping the happy path.",
-    ],
-    stack: ["Python", "scikit-learn", "FastAPI", "pytest", "Next.js", "Tailwind CSS", "Render", "Vercel", "GitHub Actions"],
-    links: [
-      { label: "GitHub", url: "https://github.com/Kaushik1128/credit_card_fraud_detection_ml", primary: true },
-    ],
-  },
-
-  {
     slug: "netv01ce",
     title: "NetV01ce — Natural-conversation NPCs",
     tagline: "LLM-driven voice conversation pipeline for Unreal Engine 5",

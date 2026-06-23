@@ -13,7 +13,7 @@ export const site = {
   tagline: "I build machine learning systems end-to-end — model, API, deploy.",
   bio: [
     "Machine Learning Engineer based in London. MSc Game Development (Programming) from Kingston University, with a background in Computer Science from St. Joseph's College of Engineering.",
-    "I like building ML systems end-to-end — training and tuning the model, serving it through a real API, and shipping the whole thing so anyone can click a link and try it. Recent work spans agentic Retrieval-Augmented Generation (a live LangGraph-driven RAG system over board game rulebooks), computer vision (a deployed galaxy-morphology classifier), tabular ML (a credit-card fraud detector live on the web), time-series forecasting with bit-for-bit reproducible results, and an LLM-driven natural-conversation NPC prototype in Unreal Engine 5.",
+    "I like building ML systems end-to-end — training and tuning the model, serving it through a real API, and shipping the whole thing so anyone can click a link and try it. Recent work spans agentic Retrieval-Augmented Generation (a live LangGraph-driven RAG system over board game rulebooks), production MLOps (a self-healing fraud-detection pipeline with drift detection and auto-retrain), computer vision (a deployed galaxy-morphology classifier), time-series forecasting with bit-for-bit reproducible results, and an LLM-driven natural-conversation NPC prototype in Unreal Engine 5.",
     "Open to ML / AI Engineer roles.",
   ],
 } as const;

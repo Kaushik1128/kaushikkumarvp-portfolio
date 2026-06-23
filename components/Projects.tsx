@@ -99,7 +99,7 @@ export function Projects() {
           Projects
         </h2>
         <p className="mb-12 max-w-2xl text-zinc-400">
-          Seven projects across agentic RAG, production MLOps, computer vision,
+          Six projects across agentic RAG, production MLOps, computer vision,
           tabular ML, time-series forecasting, applied AI, and embedded ML — each
           shipped as a working system, not just a model.
         </p>
